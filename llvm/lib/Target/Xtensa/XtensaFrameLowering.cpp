@@ -31,9 +31,13 @@ using namespace llvm;
 #define UNITS_PER_WORD 4
 #define MIN_FRAME_SIZE (8 * UNITS_PER_WORD)
 
+// The Xtensa ABIs keep the stack pointer 16-byte aligned (GCC:
+// STACK_BOUNDARY 128). The prologue rounds every frame to 16 bytes, and
+// code may rely on the alignment of stack objects of up to 16 bytes (an
+// address computed with `or`), so a call frame must keep it too.
 XtensaFrameLowering::XtensaFrameLowering(const XtensaSubtarget &STI)
-    : TargetFrameLowering(TargetFrameLowering::StackGrowsDown, Align(4), 0,
-                          Align(4)),
+    : TargetFrameLowering(TargetFrameLowering::StackGrowsDown, Align(16), 0,
+                          Align(16)),
       STI(STI), TII(*STI.getInstrInfo()), TRI(STI.getRegisterInfo()) {}
 
 bool XtensaFrameLowering::hasFPImpl(const MachineFunction &MF) const {

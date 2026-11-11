@@ -3,8 +3,8 @@
 
 define i8 @loadi8(i8 %a) {
 ; XTENSA-LABEL: loadi8:
-; XTENSA: s8i	a2, a1, 3
-; XTENSA: l8ui	a2, a1, 3
+; XTENSA: s8i	a2, a1, 15
+; XTENSA: l8ui	a2, a1, 15
 ; XTENSA: ret
   %b = alloca i8, align 1
   store i8 %a, ptr %b, align 1
@@ -14,8 +14,8 @@ define i8 @loadi8(i8 %a) {
 
 define i16 @loadi16(i16 %a) {
 ; XTENSA-LABEL: loadi16:
-; XTENSA: s16i	a2, a1, 2
-; XTENSA: l16ui	a2, a1, 2
+; XTENSA: s16i	a2, a1, 14
+; XTENSA: l16ui	a2, a1, 14
 ; XTENSA: ret
 	%b = alloca i16, align 2
   store i16 %a, ptr %b, align 2
@@ -25,8 +25,8 @@ define i16 @loadi16(i16 %a) {
 
 define i32 @loadi32(i32 %a) {
 ; XTENSA-LABEL: loadi32:
-; XTENSA: s32i	a2, a1, 0
-; XTENSA: l32i	a2, a1, 0
+; XTENSA: s32i	a2, a1, 12
+; XTENSA: l32i	a2, a1, 12
 ; XTENSA: ret
 	%b = alloca i32, align 4
   store i32 %a, ptr %b, align 4

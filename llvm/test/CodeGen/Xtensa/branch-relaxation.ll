@@ -93,10 +93,10 @@ define void @relax_spill() {
 ; XTENSA-NEXT:    addi a8, a1, -32
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    .cfi_def_cfa_offset 32
-; XTENSA-NEXT:    s32i a12, a1, 16 # 4-byte Folded Spill
-; XTENSA-NEXT:    s32i a13, a1, 12 # 4-byte Folded Spill
-; XTENSA-NEXT:    s32i a14, a1, 8 # 4-byte Folded Spill
-; XTENSA-NEXT:    s32i a15, a1, 4 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a12, a1, 28 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a13, a1, 24 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a14, a1, 20 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a15, a1, 16 # 4-byte Folded Spill
 ; XTENSA-NEXT:    .cfi_offset a12, -4
 ; XTENSA-NEXT:    .cfi_offset a13, -8
 ; XTENSA-NEXT:    .cfi_offset a14, -12
@@ -202,10 +202,10 @@ define void @relax_spill() {
 ; XTENSA-NEXT:    #APP
 ; XTENSA-NEXT:    # reg use a15
 ; XTENSA-NEXT:    #NO_APP
-; XTENSA-NEXT:    l32i a15, a1, 4 # 4-byte Folded Reload
-; XTENSA-NEXT:    l32i a14, a1, 8 # 4-byte Folded Reload
-; XTENSA-NEXT:    l32i a13, a1, 12 # 4-byte Folded Reload
-; XTENSA-NEXT:    l32i a12, a1, 16 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a15, a1, 16 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a14, a1, 20 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a13, a1, 24 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a12, a1, 28 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 32
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret

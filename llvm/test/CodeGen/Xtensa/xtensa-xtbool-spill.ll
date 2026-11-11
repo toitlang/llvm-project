@@ -7,19 +7,19 @@ define <1 x i1> @test_spill(<1 x i1> %b0, <1 x i1> %b1)
 ; CHECK-NEXT:  # %bb.0:
 ; CHECK-NEXT:    entry a1, 80
 ; CHECK-NEXT:    .cfi_def_cfa_offset 80
-; CHECK-NEXT:    movi.n a9, 38
+; CHECK-NEXT:    movi.n a9, 46
 ; CHECK-NEXT:    add.n a9, a1, a9
 ; CHECK-NEXT:    rsr a8, br
 ; CHECK-NEXT:    extui a8, a8, 1, 1
 ; CHECK-NEXT:    s8i a8, a9, 0
-; CHECK-NEXT:    movi.n a9, 39
+; CHECK-NEXT:    movi.n a9, 47
 ; CHECK-NEXT:    add.n a9, a1, a9
 ; CHECK-NEXT:    rsr a8, br
 ; CHECK-NEXT:    extui a8, a8, 0, 1
 ; CHECK-NEXT:    s8i a8, a9, 0
 ; CHECK-NEXT:    l32r a8, .LCPI0_0
 ; CHECK-NEXT:    callx8 a8
-; CHECK-NEXT:    movi.n a8, 38
+; CHECK-NEXT:    movi.n a8, 46
 ; CHECK-NEXT:    add.n a8, a1, a8
 ; CHECK-NEXT:    l8ui a8, a8, 0
 ; CHECK-NEXT:    extui a8, a8, 0, 1
@@ -30,7 +30,7 @@ define <1 x i1> @test_spill(<1 x i1> %b0, <1 x i1> %b1)
 ; CHECK-NEXT:    or a10, a8, a10
 ; CHECK-NEXT:    wsr a10, br
 ; CHECK-NEXT:    # kill: def $b2 killed $b0
-; CHECK-NEXT:    movi.n a8, 39
+; CHECK-NEXT:    movi.n a8, 47
 ; CHECK-NEXT:    add.n a8, a1, a8
 ; CHECK-NEXT:    l8ui a8, a8, 0
 ; CHECK-NEXT:    extui a8, a8, 0, 1

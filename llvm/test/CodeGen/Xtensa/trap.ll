@@ -13,7 +13,7 @@ define void @t() noinline optnone {
 ; XTENSA-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-NEXT:    movi a8, 0
 ; XTENSA-NEXT:    memw
-; XTENSA-NEXT:    s32i a8, a1, 0
+; XTENSA-NEXT:    s32i a8, a1, 12
 ; XTENSA-NEXT:    ill
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
@@ -27,7 +27,7 @@ define void @t() noinline optnone {
 ; XTENSA-DEBUG-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-DEBUG-NEXT:    movi a8, 0
 ; XTENSA-DEBUG-NEXT:    memw
-; XTENSA-DEBUG-NEXT:    s32i a8, a1, 0
+; XTENSA-DEBUG-NEXT:    s32i a8, a1, 12
 ; XTENSA-DEBUG-NEXT:    ill
 ; XTENSA-DEBUG-NEXT:    addi a8, a1, 16
 ; XTENSA-DEBUG-NEXT:    or a1, a8, a8
@@ -41,7 +41,7 @@ define void @t() noinline optnone {
 ; XTENSA-DEBUG-DENSITY-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-DEBUG-DENSITY-NEXT:    movi.n a8, 0
 ; XTENSA-DEBUG-DENSITY-NEXT:    memw
-; XTENSA-DEBUG-DENSITY-NEXT:    s32i.n a8, a1, 0
+; XTENSA-DEBUG-DENSITY-NEXT:    s32i.n a8, a1, 12
 ; XTENSA-DEBUG-DENSITY-NEXT:    ill.n
 ; XTENSA-DEBUG-DENSITY-NEXT:    addi a8, a1, 16
 ; XTENSA-DEBUG-DENSITY-NEXT:    mov.n a1, a8
@@ -55,7 +55,7 @@ define void @t() noinline optnone {
 ; XTENSA-DENSITY-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-DENSITY-NEXT:    movi.n a8, 0
 ; XTENSA-DENSITY-NEXT:    memw
-; XTENSA-DENSITY-NEXT:    s32i.n a8, a1, 0
+; XTENSA-DENSITY-NEXT:    s32i.n a8, a1, 12
 ; XTENSA-DENSITY-NEXT:    ill.n
 ; XTENSA-DENSITY-NEXT:    addi a8, a1, 16
 ; XTENSA-DENSITY-NEXT:    mov.n a1, a8
@@ -77,7 +77,7 @@ define void @t2() {
 ; XTENSA-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-NEXT:    movi a8, 0
 ; XTENSA-NEXT:    memw
-; XTENSA-NEXT:    s32i a8, a1, 0
+; XTENSA-NEXT:    s32i a8, a1, 12
 ; XTENSA-NEXT:    ill
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
@@ -91,7 +91,7 @@ define void @t2() {
 ; XTENSA-DEBUG-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-DEBUG-NEXT:    movi a8, 0
 ; XTENSA-DEBUG-NEXT:    memw
-; XTENSA-DEBUG-NEXT:    s32i a8, a1, 0
+; XTENSA-DEBUG-NEXT:    s32i a8, a1, 12
 ; XTENSA-DEBUG-NEXT:    break 1, 15
 ; XTENSA-DEBUG-NEXT:    addi a8, a1, 16
 ; XTENSA-DEBUG-NEXT:    or a1, a8, a8
@@ -105,7 +105,7 @@ define void @t2() {
 ; XTENSA-DEBUG-DENSITY-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-DEBUG-DENSITY-NEXT:    movi.n a8, 0
 ; XTENSA-DEBUG-DENSITY-NEXT:    memw
-; XTENSA-DEBUG-DENSITY-NEXT:    s32i.n a8, a1, 0
+; XTENSA-DEBUG-DENSITY-NEXT:    s32i.n a8, a1, 12
 ; XTENSA-DEBUG-DENSITY-NEXT:    break 1, 15
 ; XTENSA-DEBUG-DENSITY-NEXT:    addi a8, a1, 16
 ; XTENSA-DEBUG-DENSITY-NEXT:    mov.n a1, a8
@@ -119,7 +119,7 @@ define void @t2() {
 ; XTENSA-DENSITY-NEXT:    .cfi_def_cfa_offset 16
 ; XTENSA-DENSITY-NEXT:    movi.n a8, 0
 ; XTENSA-DENSITY-NEXT:    memw
-; XTENSA-DENSITY-NEXT:    s32i.n a8, a1, 0
+; XTENSA-DENSITY-NEXT:    s32i.n a8, a1, 12
 ; XTENSA-DENSITY-NEXT:    ill.n
 ; XTENSA-DENSITY-NEXT:    addi a8, a1, 16
 ; XTENSA-DENSITY-NEXT:    mov.n a1, a8

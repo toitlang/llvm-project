@@ -9,11 +9,11 @@ define signext i32 @square(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a8, .LCPI0_0
 ; XTENSA-NEXT:    or a3, a2, a2
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -31,10 +31,10 @@ define signext i32 @mul(i32 %a, i32 %b) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a8, .LCPI1_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -52,11 +52,11 @@ define signext i32 @mul_constant(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a3, 5
 ; XTENSA-NEXT:    l32r a8, .LCPI2_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -89,10 +89,10 @@ define i64 @mul64(i64 %a, i64 %b) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a8, .LCPI4_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -115,12 +115,12 @@ define i64 @mul64_constant(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a4, 5
 ; XTENSA-NEXT:    movi a5, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI5_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -142,14 +142,14 @@ define i32 @mulhs(i32 %a, i32 %b) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    or a4, a3, a3
 ; XTENSA-NEXT:    srai a3, a2, 31
 ; XTENSA-NEXT:    srai a5, a4, 31
 ; XTENSA-NEXT:    l32r a8, .LCPI6_0
 ; XTENSA-NEXT:    callx0 a8
 ; XTENSA-NEXT:    or a2, a3, a3
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -171,14 +171,14 @@ define i32 @mulhs_positive_constant(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    srai a3, a2, 31
 ; XTENSA-NEXT:    movi a4, 5
 ; XTENSA-NEXT:    movi a5, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI7_0
 ; XTENSA-NEXT:    callx0 a8
 ; XTENSA-NEXT:    or a2, a3, a3
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -200,14 +200,14 @@ define i32 @mulhs_negative_constant(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    srai a3, a2, 31
 ; XTENSA-NEXT:    movi a4, -5
 ; XTENSA-NEXT:    movi a5, -1
 ; XTENSA-NEXT:    l32r a8, .LCPI8_0
 ; XTENSA-NEXT:    callx0 a8
 ; XTENSA-NEXT:    or a2, a3, a3
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -229,14 +229,14 @@ define zeroext i32 @mulhu(i32 zeroext %a, i32 zeroext %b) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    or a4, a3, a3
 ; XTENSA-NEXT:    movi a3, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI9_0
 ; XTENSA-NEXT:    or a5, a3, a3
 ; XTENSA-NEXT:    callx0 a8
 ; XTENSA-NEXT:    or a2, a3, a3
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -258,14 +258,14 @@ define i32 @mulhsu(i32 %a, i32 %b) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    or a4, a3, a3
 ; XTENSA-NEXT:    srai a5, a4, 31
 ; XTENSA-NEXT:    movi a3, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI10_0
 ; XTENSA-NEXT:    callx0 a8
 ; XTENSA-NEXT:    or a2, a3, a3
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -290,14 +290,14 @@ define i32 @mulhu_constant(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a4, 5
 ; XTENSA-NEXT:    movi a3, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI11_0
 ; XTENSA-NEXT:    or a5, a3, a3
 ; XTENSA-NEXT:    callx0 a8
 ; XTENSA-NEXT:    or a2, a3, a3
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -319,11 +319,11 @@ define i32 @muli32_p65(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a3, 65
 ; XTENSA-NEXT:    l32r a8, .LCPI12_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -342,11 +342,11 @@ define i32 @muli32_p63(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a3, 63
 ; XTENSA-NEXT:    l32r a8, .LCPI13_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -365,12 +365,12 @@ define i64 @muli64_p65(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a4, 65
 ; XTENSA-NEXT:    movi a5, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI14_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -392,12 +392,12 @@ define i64 @muli64_p63(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a4, 63
 ; XTENSA-NEXT:    movi a5, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI15_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -419,11 +419,11 @@ define i32 @muli32_m63(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a3, -63
 ; XTENSA-NEXT:    l32r a8, .LCPI16_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -442,11 +442,11 @@ define i32 @muli32_m65(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a3, -65
 ; XTENSA-NEXT:    l32r a8, .LCPI17_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -465,12 +465,12 @@ define i64 @muli64_m63(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a4, -63
 ; XTENSA-NEXT:    movi a5, -1
 ; XTENSA-NEXT:    l32r a8, .LCPI18_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -493,12 +493,12 @@ define i64 @muli64_m65(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a4, -65
 ; XTENSA-NEXT:    movi a5, -1
 ; XTENSA-NEXT:    l32r a8, .LCPI19_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -521,11 +521,11 @@ define i32 @muli32_p384(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    movi a3, 384
 ; XTENSA-NEXT:    l32r a8, .LCPI20_0
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -544,11 +544,11 @@ define i32 @muli32_p12288(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a3, .LCPI21_0
 ; XTENSA-NEXT:    l32r a8, .LCPI21_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -567,11 +567,11 @@ define i32 @muli32_p4352(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a3, .LCPI22_0
 ; XTENSA-NEXT:    l32r a8, .LCPI22_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -590,11 +590,11 @@ define i32 @muli32_p3840(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a3, .LCPI23_0
 ; XTENSA-NEXT:    l32r a8, .LCPI23_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -613,11 +613,11 @@ define i32 @muli32_m3840(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a3, .LCPI24_0
 ; XTENSA-NEXT:    l32r a8, .LCPI24_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -636,11 +636,11 @@ define i32 @muli32_m4352(i32 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a3, .LCPI25_0
 ; XTENSA-NEXT:    l32r a8, .LCPI25_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -659,12 +659,12 @@ define i64 @muli64_p4352(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a4, .LCPI26_0
 ; XTENSA-NEXT:    movi a5, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI26_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -686,12 +686,12 @@ define i64 @muli64_p3840(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a4, .LCPI27_0
 ; XTENSA-NEXT:    movi a5, 0
 ; XTENSA-NEXT:    l32r a8, .LCPI27_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -713,12 +713,12 @@ define i64 @muli64_m4352(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a4, .LCPI28_0
 ; XTENSA-NEXT:    movi a5, -1
 ; XTENSA-NEXT:    l32r a8, .LCPI28_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -741,12 +741,12 @@ define i64 @muli64_m3840(i64 %a) nounwind {
 ; XTENSA:       # %bb.0:
 ; XTENSA-NEXT:    addi a8, a1, -16
 ; XTENSA-NEXT:    or a1, a8, a8
-; XTENSA-NEXT:    s32i a0, a1, 0 # 4-byte Folded Spill
+; XTENSA-NEXT:    s32i a0, a1, 12 # 4-byte Folded Spill
 ; XTENSA-NEXT:    l32r a4, .LCPI29_0
 ; XTENSA-NEXT:    movi a5, -1
 ; XTENSA-NEXT:    l32r a8, .LCPI29_1
 ; XTENSA-NEXT:    callx0 a8
-; XTENSA-NEXT:    l32i a0, a1, 0 # 4-byte Folded Reload
+; XTENSA-NEXT:    l32i a0, a1, 12 # 4-byte Folded Reload
 ; XTENSA-NEXT:    addi a8, a1, 16
 ; XTENSA-NEXT:    or a1, a8, a8
 ; XTENSA-NEXT:    ret
@@ -893,11 +893,11 @@ define i128 @muli128_m3840(i128 %a) nounwind {
 ; XTENSA-MUL:       # %bb.0:
 ; XTENSA-MUL-NEXT:    addi a8, a1, -48
 ; XTENSA-MUL-NEXT:    or a1, a8, a8
-; XTENSA-MUL-NEXT:    s32i a12, a1, 32 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a13, a1, 28 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a14, a1, 24 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a15, a1, 20 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a5, a1, 16 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a12, a1, 44 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a13, a1, 40 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a14, a1, 36 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a15, a1, 32 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a5, a1, 28 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    l32r a10, .LCPI30_0
 ; XTENSA-MUL-NEXT:    muluh a8, a2, a10
 ; XTENSA-MUL-NEXT:    mull a7, a3, a10
@@ -914,8 +914,8 @@ define i128 @muli128_m3840(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    sub a8, a8, a2
 ; XTENSA-MUL-NEXT:    neg a7, a2
 ; XTENSA-MUL-NEXT:    or a9, a11, a11
-; XTENSA-MUL-NEXT:    s32i a8, a1, 12 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a7, a1, 8 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a8, a1, 24 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a7, a1, 20 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    bltu a8, a7, .LBB30_4
 ; XTENSA-MUL-NEXT:  # %bb.3:
 ; XTENSA-MUL-NEXT:    or a9, a5, a5
@@ -929,12 +929,12 @@ define i128 @muli128_m3840(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    sub a14, a9, a2
 ; XTENSA-MUL-NEXT:    add a9, a6, a14
 ; XTENSA-MUL-NEXT:    or a7, a11, a11
-; XTENSA-MUL-NEXT:    s32i a9, a1, 4 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a9, a1, 16 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    bltu a9, a6, .LBB30_6
 ; XTENSA-MUL-NEXT:  # %bb.5:
 ; XTENSA-MUL-NEXT:    or a7, a5, a5
 ; XTENSA-MUL-NEXT:  .LBB30_6:
-; XTENSA-MUL-NEXT:    s32i a7, a1, 0 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a7, a1, 12 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    neg a9, a3
 ; XTENSA-MUL-NEXT:    or a7, a11, a11
 ; XTENSA-MUL-NEXT:    bltu a6, a9, .LBB30_8
@@ -949,7 +949,7 @@ define i128 @muli128_m3840(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    muluh a8, a3, a8
 ; XTENSA-MUL-NEXT:    add a8, a8, a6
 ; XTENSA-MUL-NEXT:    add a8, a8, a7
-; XTENSA-MUL-NEXT:    l32i a9, a1, 16 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a9, a1, 28 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    mull a9, a9, a10
 ; XTENSA-MUL-NEXT:    muluh a7, a4, a10
 ; XTENSA-MUL-NEXT:    sub a7, a7, a4
@@ -957,22 +957,22 @@ define i128 @muli128_m3840(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    sub a7, a13, a2
 ; XTENSA-MUL-NEXT:    sub a7, a7, a3
 ; XTENSA-MUL-NEXT:    add a7, a7, a9
-; XTENSA-MUL-NEXT:    l32i a9, a1, 8 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a9, a1, 20 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    bltu a14, a9, .LBB30_12
 ; XTENSA-MUL-NEXT:  # %bb.11:
 ; XTENSA-MUL-NEXT:    or a11, a5, a5
 ; XTENSA-MUL-NEXT:  .LBB30_12:
 ; XTENSA-MUL-NEXT:    add a9, a7, a11
 ; XTENSA-MUL-NEXT:    add a8, a8, a9
-; XTENSA-MUL-NEXT:    l32i a9, a1, 0 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a9, a1, 12 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    add a5, a8, a9
 ; XTENSA-MUL-NEXT:    mull a2, a2, a10
-; XTENSA-MUL-NEXT:    l32i a3, a1, 12 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a4, a1, 4 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a15, a1, 20 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a14, a1, 24 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a13, a1, 28 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a12, a1, 32 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a3, a1, 24 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a4, a1, 16 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a15, a1, 32 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a14, a1, 36 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a13, a1, 40 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a12, a1, 44 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    addi a8, a1, 48
 ; XTENSA-MUL-NEXT:    or a1, a8, a8
 ; XTENSA-MUL-NEXT:    ret
@@ -1109,11 +1109,11 @@ define i128 @muli128_m63(i128 %a) nounwind {
 ; XTENSA-MUL:       # %bb.0:
 ; XTENSA-MUL-NEXT:    addi a8, a1, -48
 ; XTENSA-MUL-NEXT:    or a1, a8, a8
-; XTENSA-MUL-NEXT:    s32i a12, a1, 32 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a13, a1, 28 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a14, a1, 24 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a15, a1, 20 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a5, a1, 16 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a12, a1, 44 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a13, a1, 40 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a14, a1, 36 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a15, a1, 32 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a5, a1, 28 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    movi a10, -63
 ; XTENSA-MUL-NEXT:    muluh a8, a2, a10
 ; XTENSA-MUL-NEXT:    mull a7, a3, a10
@@ -1130,8 +1130,8 @@ define i128 @muli128_m63(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    sub a8, a8, a2
 ; XTENSA-MUL-NEXT:    neg a7, a2
 ; XTENSA-MUL-NEXT:    or a9, a11, a11
-; XTENSA-MUL-NEXT:    s32i a8, a1, 12 # 4-byte Folded Spill
-; XTENSA-MUL-NEXT:    s32i a7, a1, 8 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a8, a1, 24 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a7, a1, 20 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    bltu a8, a7, .LBB31_4
 ; XTENSA-MUL-NEXT:  # %bb.3:
 ; XTENSA-MUL-NEXT:    or a9, a5, a5
@@ -1145,12 +1145,12 @@ define i128 @muli128_m63(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    sub a14, a9, a2
 ; XTENSA-MUL-NEXT:    add a9, a6, a14
 ; XTENSA-MUL-NEXT:    or a7, a11, a11
-; XTENSA-MUL-NEXT:    s32i a9, a1, 4 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a9, a1, 16 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    bltu a9, a6, .LBB31_6
 ; XTENSA-MUL-NEXT:  # %bb.5:
 ; XTENSA-MUL-NEXT:    or a7, a5, a5
 ; XTENSA-MUL-NEXT:  .LBB31_6:
-; XTENSA-MUL-NEXT:    s32i a7, a1, 0 # 4-byte Folded Spill
+; XTENSA-MUL-NEXT:    s32i a7, a1, 12 # 4-byte Folded Spill
 ; XTENSA-MUL-NEXT:    neg a9, a3
 ; XTENSA-MUL-NEXT:    or a7, a11, a11
 ; XTENSA-MUL-NEXT:    bltu a6, a9, .LBB31_8
@@ -1165,7 +1165,7 @@ define i128 @muli128_m63(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    muluh a8, a3, a8
 ; XTENSA-MUL-NEXT:    add a8, a8, a6
 ; XTENSA-MUL-NEXT:    add a8, a8, a7
-; XTENSA-MUL-NEXT:    l32i a9, a1, 16 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a9, a1, 28 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    mull a9, a9, a10
 ; XTENSA-MUL-NEXT:    muluh a7, a4, a10
 ; XTENSA-MUL-NEXT:    sub a7, a7, a4
@@ -1173,22 +1173,22 @@ define i128 @muli128_m63(i128 %a) nounwind {
 ; XTENSA-MUL-NEXT:    sub a7, a13, a2
 ; XTENSA-MUL-NEXT:    sub a7, a7, a3
 ; XTENSA-MUL-NEXT:    add a7, a7, a9
-; XTENSA-MUL-NEXT:    l32i a9, a1, 8 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a9, a1, 20 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    bltu a14, a9, .LBB31_12
 ; XTENSA-MUL-NEXT:  # %bb.11:
 ; XTENSA-MUL-NEXT:    or a11, a5, a5
 ; XTENSA-MUL-NEXT:  .LBB31_12:
 ; XTENSA-MUL-NEXT:    add a9, a7, a11
 ; XTENSA-MUL-NEXT:    add a8, a8, a9
-; XTENSA-MUL-NEXT:    l32i a9, a1, 0 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a9, a1, 12 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    add a5, a8, a9
 ; XTENSA-MUL-NEXT:    mull a2, a2, a10
-; XTENSA-MUL-NEXT:    l32i a3, a1, 12 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a4, a1, 4 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a15, a1, 20 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a14, a1, 24 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a13, a1, 28 # 4-byte Folded Reload
-; XTENSA-MUL-NEXT:    l32i a12, a1, 32 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a3, a1, 24 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a4, a1, 16 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a15, a1, 32 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a14, a1, 36 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a13, a1, 40 # 4-byte Folded Reload
+; XTENSA-MUL-NEXT:    l32i a12, a1, 44 # 4-byte Folded Reload
 ; XTENSA-MUL-NEXT:    addi a8, a1, 48
 ; XTENSA-MUL-NEXT:    or a1, a8, a8
 ; XTENSA-MUL-NEXT:    ret
