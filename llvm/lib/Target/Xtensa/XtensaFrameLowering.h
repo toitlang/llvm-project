@@ -50,6 +50,14 @@ public:
   void processFunctionBeforeFrameFinalized(MachineFunction &MF,
                                            RegScavenger *RS) const override;
 
+  bool hasReservedCallFrame(const MachineFunction &MF) const override;
+
+  /// Whether the windowed-ABI prologue realigns SP for a stack object
+  /// aligned above the 16 bytes the ABI guarantees. Such a function keeps
+  /// its incoming SP in the frame pointer (for incoming stack arguments)
+  /// and addresses its other stack objects from the realigned SP.
+  bool needsWindowedRealign(const MachineFunction &MF) const;
+
 protected:
   bool hasFPImpl(const MachineFunction &MF) const override;
 };

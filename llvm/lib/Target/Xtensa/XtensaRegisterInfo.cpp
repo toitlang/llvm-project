@@ -97,8 +97,15 @@ bool XtensaRegisterInfo::eliminateFrameIndex(MachineBasicBlock::iterator II,
   //  4. Locations for eh data registers.
   // Everything else is referenced relative to whatever register
   // getFrameRegister() returns.
+  // A realigned windowed frame (XtensaFrameLowering::needsWindowedRealign)
+  // keeps its incoming SP in the frame register: incoming arguments (fixed
+  // objects) are addressed from it, everything else from the realigned SP.
+  const XtensaFrameLowering *TFI = static_cast<const XtensaFrameLowering *>(
+      MF.getSubtarget().getFrameLowering());
   MCRegister FrameReg;
   if ((FrameIndex >= MinCSFI && FrameIndex <= MaxCSFI))
+    FrameReg = Xtensa::SP;
+  else if (TFI->needsWindowedRealign(MF) && !MFI.isFixedObjectIndex(FrameIndex))
     FrameReg = Xtensa::SP;
   else
     FrameReg = getFrameRegister(MF);

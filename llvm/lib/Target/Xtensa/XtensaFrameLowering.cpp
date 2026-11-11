@@ -40,10 +40,28 @@ XtensaFrameLowering::XtensaFrameLowering(const XtensaSubtarget &STI)
                           Align(16)),
       STI(STI), TII(*STI.getInstrInfo()), TRI(STI.getRegisterInfo()) {}
 
+// The windowed ABI guarantees a 16-byte aligned SP; a stack object with a
+// larger alignment needs the prologue to realign SP.
+bool XtensaFrameLowering::needsWindowedRealign(
+    const MachineFunction &MF) const {
+  return STI.isWindowedABI() && MF.getFrameInfo().getMaxAlign() > Align(16);
+}
+
 bool XtensaFrameLowering::hasFPImpl(const MachineFunction &MF) const {
   const MachineFrameInfo &MFI = MF.getFrameInfo();
+  // A realigned frame keeps its incoming SP in the frame pointer: incoming
+  // stack arguments are at fixed offsets from it, not from the realigned SP.
   return MF.getTarget().Options.DisableFramePointerElim(MF) ||
-         MFI.hasVarSizedObjects();
+         MFI.hasVarSizedObjects() || needsWindowedRealign(MF);
+}
+
+bool XtensaFrameLowering::hasReservedCallFrame(
+    const MachineFunction &MF) const {
+  // A realigned frame addresses its locals from SP, which must then not
+  // move around calls.
+  if (needsWindowedRealign(MF))
+    return !MF.getFrameInfo().hasVarSizedObjects();
+  return TargetFrameLowering::hasReservedCallFrame(MF);
 }
 
 void XtensaFrameLowering::emitPrologue(MachineFunction &MF,
@@ -66,9 +84,17 @@ void XtensaFrameLowering::emitPrologue(MachineFunction &MF,
 
   if (STI.isWindowedABI()) {
     StackSize += 32;
+    bool Realign = needsWindowedRealign(MF);
     uint64_t MaxAlignment = MFI.getMaxAlign().value();
-    if (MaxAlignment > 32)
+    if (Realign) {
+      // Locals are addressed from the realigned SP, which must therefore
+      // stay put: a variable-sized object would move it.
+      if (MFI.hasVarSizedObjects())
+        report_fatal_error("Xtensa: a stack object aligned above 16 bytes in "
+                           "a function with variable-sized objects is not "
+                           "supported");
       StackSize += MaxAlignment;
+    }
 
     if (StackSize <= 32760) {
       BuildMI(MBB, MBBI, DL, TII.get(Xtensa::ENTRY))
@@ -88,28 +114,6 @@ void XtensaFrameLowering::emitPrologue(MachineFunction &MF,
       BuildMI(MBB, MBBI, DL, TII.get(Xtensa::MOVSP), SP).addReg(TmpReg);
     }
 
-    // Calculate how much is needed to have the correct alignment.
-    // Change offset to: alignment + difference.
-    // For example, in case of alignment of 128:
-    // diff_to_128_aligned_address = (128 - (SP & 127))
-    // new_offset = SP + diff_to_128_aligned_address
-    // This is safe to do because we increased the stack size by MaxAlignment.
-    MCRegister Reg, RegMisAlign;
-    if (MaxAlignment > 32) {
-      TII.loadImmediate(MBB, MBBI, &RegMisAlign, MaxAlignment - 1);
-      TII.loadImmediate(MBB, MBBI, &Reg, MaxAlignment);
-      BuildMI(MBB, MBBI, DL, TII.get(Xtensa::AND))
-          .addReg(RegMisAlign, RegState::Define)
-          .addReg(FP)
-          .addReg(RegMisAlign);
-      BuildMI(MBB, MBBI, DL, TII.get(Xtensa::SUB), RegMisAlign)
-          .addReg(Reg)
-          .addReg(RegMisAlign);
-      BuildMI(MBB, MBBI, DL, TII.get(Xtensa::ADD), SP)
-          .addReg(SP)
-          .addReg(RegMisAlign, RegState::Kill);
-    }
-
     // Store FP register in A8, because FP may be used to pass function
     // arguments
     if (XtensaFI->isSaveFrameRegister()) {
@@ -120,7 +124,9 @@ void XtensaFrameLowering::emitPrologue(MachineFunction &MF,
 
     // if framepointer enabled, set it to point to the stack pointer.
     if (hasFP(MF)) {
-      // Insert instruction "move $fp, $sp" at this location.
+      // Insert instruction "move $fp, $sp" at this location. In a realigned
+      // frame this is the SP before the realignment: the CFA is FP +
+      // StackSize, and incoming stack arguments are addressed from FP.
       BuildMI(MBB, MBBI, DL, TII.get(Xtensa::OR), FP)
           .addReg(SP)
           .addReg(SP)
@@ -131,7 +137,33 @@ void XtensaFrameLowering::emitPrologue(MachineFunction &MF,
       unsigned CFIIndex = MF.addFrameInst(Inst);
       BuildMI(MBB, MBBI, DL, TII.get(TargetOpcode::CFI_INSTRUCTION))
           .addCFIIndex(CFIIndex);
-    } else {
+    }
+
+    // Realign SP upwards to MaxAlignment (the frame has MaxAlignment bytes
+    // to spare): SP' = (SP + MaxAlignment - 1) & -MaxAlignment.
+    // In the windowed ABI SP may only change with MOVSP: the caller's base
+    // save area sits in the 16 bytes below SP, and MOVSP moves it (through
+    // the Alloca exception) if the caller's registers were already spilled
+    // there. A plain write to SP leaves them behind, and the caller resumes
+    // with a corrupted a0-a3 (espressif/llvm-project#140).
+    if (Realign) {
+      MachineRegisterInfo &MRInfo = MF.getRegInfo();
+      MCRegister Offset, Mask;
+      Register Sum = MRInfo.createVirtualRegister(&Xtensa::ARRegClass);
+      Register NewSP = MRInfo.createVirtualRegister(&Xtensa::ARRegClass);
+      TII.loadImmediate(MBB, MBBI, &Offset, MaxAlignment - 1);
+      BuildMI(MBB, MBBI, DL, TII.get(Xtensa::ADD), Sum)
+          .addReg(SP)
+          .addReg(Offset, RegState::Kill);
+      TII.loadImmediate(MBB, MBBI, &Mask, -(int64_t)MaxAlignment);
+      BuildMI(MBB, MBBI, DL, TII.get(Xtensa::AND), NewSP)
+          .addReg(Sum, RegState::Kill)
+          .addReg(Mask, RegState::Kill);
+      BuildMI(MBB, MBBI, DL, TII.get(Xtensa::MOVSP), SP)
+          .addReg(NewSP, RegState::Kill);
+    }
+
+    if (!hasFP(MF)) {
       // emit ".cfi_def_cfa_offset StackSize"
       unsigned CFIIndex = MF.addFrameInst(
           MCCFIInstruction::cfiDefCfaOffset(nullptr, StackSize));
