@@ -810,10 +810,11 @@ static bool CC_Xtensa_Custom(unsigned ValNo, MVT ValVT, MVT LocVT,
 
   if (ArgFlags.isByVal()) {
     Align ByValAlign = ArgFlags.getNonZeroByValAlign();
-    unsigned ByValSize = ArgFlags.getByValSize();
-    if (ByValSize < 4) {
-      ByValSize = 4;
-    }
+    // Every stack argument occupies whole words (Xtensa ISA RM 8.1.4), so a
+    // byval object whose size is not a multiple of 4 must not leave the next
+    // stack argument, the varargs area or the call frame size misaligned
+    // (llvm/llvm-project#228365).
+    unsigned ByValSize = alignTo(ArgFlags.getByValSize(), 4);
     if (ByValAlign < Align(4)) {
       ByValAlign = Align(4);
     }
