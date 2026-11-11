@@ -436,6 +436,23 @@ bool XtensaTargetLowering::isOffsetFoldingLegal(
   return false;
 }
 
+// A literal-pool entry can only be read whole, with L32R: the only
+// consumers of an XtensaISD::PCREL_WRAPPER are full-width i32 and f32 loads.
+// Narrowing such a load (for example `(load wrapper) & 0xff`, as for the
+// low byte of a global's address) would turn the wrapper into the address
+// operand of an L8UI/L16UI/L16SI, which nothing can select: keep the full
+// load and let the extension be done on the value.
+bool XtensaTargetLowering::shouldReduceLoadWidth(
+    SDNode *Load, ISD::LoadExtType ExtTy, EVT NewVT,
+    std::optional<unsigned> ByteOffset) const {
+  SDValue BasePtr = cast<LoadSDNode>(Load)->getBasePtr();
+  if (BasePtr.getOpcode() == ISD::ADD)
+    BasePtr = BasePtr.getOperand(0);
+  if (BasePtr.getOpcode() == XtensaISD::PCREL_WRAPPER)
+    return false;
+  return TargetLowering::shouldReduceLoadWidth(Load, ExtTy, NewVT, ByteOffset);
+}
+
 bool XtensaTargetLowering::isFPImmLegal(const APFloat &Imm, EVT VT,
                                         bool ForCodeSize) const {
   return false;
@@ -1625,7 +1642,14 @@ SDValue XtensaTargetLowering::LowerConstantPool(SDValue Op,
         Twine(DAG.getDataLayout().getPrivateGlobalPrefix()) + "CP" +
             Twine(DAG.getMachineFunction().getFunctionNumber()) + "_" +
             Twine(AFI->createCPLabelId()));
-    Result = DAG.getTargetConstantPool(GV, PtrVT, Align(4));
+    // ISD::ConstantPool stands for the address of the constant's data, and
+    // XtensaISD::PCREL_WRAPPER for the address of a literal: the data's
+    // address is the literal's value, read with L32R like any other
+    // global's address (LowerGlobalAddress).
+    SDValue CPAddr = DAG.getTargetConstantPool(GV, PtrVT, Align(4));
+    return DAG.getLoad(
+        PtrVT, SDLoc(Op), DAG.getEntryNode(), getAddrPCRel(CPAddr, DAG),
+        MachinePointerInfo::getConstantPool(DAG.getMachineFunction()));
   } else if (!CP->isMachineConstantPoolEntry()) {
     Result =
         DAG.getTargetConstantPool(C, PtrVT, CP->getAlign(), CP->getOffset());

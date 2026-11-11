@@ -310,16 +310,12 @@ def : Pat<(i32 (extloadi1  addr_ish1:$addr)), (L8UI addr_ish1:$addr)>;
 def : Pat<(i32 (extloadi8  addr_ish1:$addr)), (L8UI addr_ish1:$addr)>;
 def : Pat<(i32 (extloadi16 addr_ish2:$addr)), (L16UI addr_ish2:$addr)>;
 
-// Load from aggregate constant placed as Global Variable
-def : Pat<(i32 (load (add i32:$s, (Xtensa_pcrel_wrapper tconstpool:$in)))),
-          (L32I (ADD i32:$s, (L32R tconstpool:$in)), 0)>;
-
-// In some cases load from aggregate constant pattern maybe not matched.
-// It is assumed that load 4-byte constant pattern is already
-// applied, so this is the case of load from the aggregate constant.
-// We just load an address of aggregate constant.
-let AddedComplexity = -1 in
-def : Pat<(Xtensa_pcrel_wrapper tconstpool:$in), (L32R tconstpool:$in)>;
+// An Xtensa_pcrel_wrapper is the address of a literal, which only L32R can
+// read (whole). There is deliberately no pattern for a bare wrapper or for
+// a wrapper plus an offset: selecting the wrapper as the literal's value
+// turns every narrowed or offset load from a literal into a load from
+// the memory the literal points to (espressif/llvm-project#139).
+// LowerConstantPool loads the address of an aggregate constant explicitly.
 
 //===----------------------------------------------------------------------===//
 // Conditional branch instructions
@@ -1673,11 +1669,6 @@ def WFR : RRR_Inst<0x00, 0x0A, 0x0f, (outs FPR:$r), (ins AR:$s),
 let AddedComplexity = 10 in
 def : Pat<(f32 (load (Xtensa_pcrel_wrapper tconstpool:$in))),
           (WFR (L32R tconstpool:$in))>;
-
-// Load from aggregate constant placed as Global Variable
-let AddedComplexity = 10 in
-def : Pat<(f32 (load (add i32:$s, (Xtensa_pcrel_wrapper tconstpool:$in)))),
-          (LSI (ADD i32:$s, (L32R tconstpool:$in)), 0)>;
 
 //===----------------------------------------------------------------------===//
 // SelectCC and BranchCC instructions with FP operands
